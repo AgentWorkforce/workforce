@@ -1,7 +1,7 @@
 # Fast path: build, lint, typecheck and test the workspace (the same checks as
-# ci.yml) and pack every publishable package on Blacksmith runners, outside the
-# shared GitHub-hosted queue. Anyone with write access (people or agents) may
-# start it; nothing runs until Khaliq approves the fast-path environment.
+# ci.yml) and pack every publishable package on GitHub-hosted runners. Anyone
+# with write access (people or agents) may start it; nothing runs until Khaliq
+# approves the fast-path environment.
 #
 # It does not publish to npm: publish.yml, publish-persona.yml and
 # publish-internal-personas.yml use npm trusted publishing (OIDC) bound to
@@ -33,7 +33,7 @@ concurrency:
 jobs:
   check:
     environment: fast-path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
@@ -59,7 +59,7 @@ jobs:
         run: pnpm run test
   pack:
     needs: check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
